@@ -424,29 +424,29 @@ r6e --node-id=node3 --coord=node1:6380,node2:6380,node3:6380
 
 ```bash
 # Cluster management
-r6e-cli cluster status
-r6e-cli cluster members
+r6ectl cluster status
+r6ectl cluster members
 
 # Log operations
-r6e-cli log create prod/user-events --partitions=16
-r6e-cli log write prod/user-events/0 --data="hello"
-r6e-cli log read prod/user-events/0 --offset=0 --limit=10
-r6e-cli log tail prod/user-events/0
+r6ectl log create prod/user-events --partitions=16
+r6ectl log write prod/user-events/0 --data="hello"
+r6ectl log read prod/user-events/0 --offset=0 --limit=10
+r6ectl log tail prod/user-events/0
 
 # KV operations
-r6e-cli kv create prod/users --index=hash
-r6e-cli kv put prod/users user:123 '{"name":"Alice"}'
-r6e-cli kv get prod/users user:123
-r6e-cli kv scan prod/users --start=user:100 --end=user:200
+r6ectl kv create prod/users --index=hash
+r6ectl kv put prod/users user:123 '{"name":"Alice"}'
+r6ectl kv get prod/users user:123
+r6ectl kv scan prod/users --start=user:100 --end=user:200
 
 # Stream operations
-r6e-cli stream create prod/events --partitions=8
-r6e-cli stream publish prod/events --key=user123 --data="event"
-r6e-cli stream consume prod/events --group=analytics
+r6ectl stream create prod/events --partitions=8
+r6ectl stream publish prod/events --key=user123 --data="event"
+r6ectl stream consume prod/events --group=analytics
 
 # Coordination
-r6e-cli coord lease acquire my-lock --ttl=30s
-r6e-cli coord lease list
+r6ectl coord lease acquire my-lock --ttl=30s
+r6ectl coord lease list
 ```
 
 ## Dependencies (Rust)
