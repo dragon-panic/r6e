@@ -6,36 +6,36 @@
 
 ### Build
 
-```powershell
+```bash
 cargo build --release
 ```
 
 ### Run Server
 
-```powershell
+```bash
 # Run with all services enabled
-.\target\release\r6e.exe --node-id=node1 --port=6380
+./target/release/r6e --node-id=node1 --port=6380
 
 # Run only specific services
-.\target\release\r6e.exe --node-id=node1 --port=6380 coord
-.\target\release\r6e.exe --node-id=node1 --port=6380 log
+./target/release/r6e --node-id=node1 --port=6380 coord
+./target/release/r6e --node-id=node1 --port=6380 log
 ```
 
 ### Use CLI
 
-```powershell
+```bash
 # Log operations
-.\target\release\r6e-cli.exe log create prod events --partitions=2
-.\target\release\r6e-cli.exe log write prod events 0 "hello world"
-.\target\release\r6e-cli.exe log read prod events 0 --offset=0 --limit=10
-.\target\release\r6e-cli.exe log end-offset prod events 0
+./target/release/r6ectl log create prod events --partitions=2
+./target/release/r6ectl log write prod events 0 "hello world"
+./target/release/r6ectl log read prod events 0 --offset=0 --limit=10
+./target/release/r6ectl log end-offset prod events 0
 
 # Coordination operations
-.\target\release\r6e-cli.exe coord acquire-lease my-lock --ttl=30
-.\target\release\r6e-cli.exe coord renew-lease <token>
-.\target\release\r6e-cli.exe coord release-lease <token>
-.\target\release\r6e-cli.exe coord put config/db-url "postgres://localhost"
-.\target\release\r6e-cli.exe coord get config/db-url
+./target/release/r6ectl coord acquire-lease my-lock --ttl=30
+./target/release/r6ectl coord renew-lease <token>
+./target/release/r6ectl coord release-lease <token>
+./target/release/r6ectl coord put config/db-url "postgres://localhost"
+./target/release/r6ectl coord get config/db-url
 ```
 
 ## Features
@@ -140,7 +140,7 @@ log:
 
 ## Testing
 
-```powershell
+```bash
 cargo test
 ```
 

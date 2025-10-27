@@ -2,7 +2,7 @@ use clap::{Parser, Subcommand};
 use serde::{Deserialize, Serialize};
 
 #[derive(Parser)]
-#[command(name = "r6e-cli")]
+#[command(name = "r6ectl")]
 #[command(about = "Ratosyne CLI tool", long_about = None)]
 struct Cli {
     /// Server address
