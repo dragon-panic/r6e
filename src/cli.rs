@@ -89,6 +89,7 @@ struct CreateLogRequest {
 #[derive(Debug, Deserialize)]
 struct CreateLogResponse {
     success: bool,
+    #[serde(default)]
     error: String,
 }
 
@@ -104,6 +105,7 @@ struct AppendRequest {
 struct AppendResponse {
     id: u64,
     timestamp: String,
+    #[serde(default)]
     error: String,
 }
 
@@ -120,6 +122,7 @@ struct ReadRequest {
 struct ReadResponse {
     records: Vec<Record>,
     end_offset: u64,
+    #[serde(default)]
     error: String,
 }
 
@@ -140,6 +143,7 @@ struct AcquireLeaseRequest {
 struct AcquireLeaseResponse {
     token: String,
     success: bool,
+    #[serde(default)]
     error: String,
 }
 
@@ -151,6 +155,7 @@ struct RenewLeaseRequest {
 #[derive(Debug, Deserialize)]
 struct RenewLeaseResponse {
     success: bool,
+    #[serde(default)]
     error: String,
 }
 
@@ -162,6 +167,7 @@ struct ReleaseLeaseRequest {
 #[derive(Debug, Deserialize)]
 struct ReleaseLeaseResponse {
     success: bool,
+    #[serde(default)]
     error: String,
 }
 
