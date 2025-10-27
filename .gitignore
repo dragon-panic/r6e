@@ -1,0 +1,10 @@
+/target
+/data
+Cargo.lock
+*.log
+*.swp
+*.swo
+*~
+.DS_Store
+config.yaml
+

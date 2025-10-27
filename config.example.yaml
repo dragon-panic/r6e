@@ -1,0 +1,23 @@
+# Ratosyne (r6e) Configuration Example
+# Copy this to config.yaml and customize as needed
+
+server:
+  host: 0.0.0.0
+  port: 6380
+
+cluster:
+  node-id: node1
+  coordinators:
+    - 127.0.0.1:6380
+
+# Roles to run: coord, log, or all
+roles:
+  - all
+
+log:
+  segment-size: 104857600  # 100MB in bytes
+  default-replication: 1
+  min-in-sync: 1
+  retention:
+    default: 7d
+
