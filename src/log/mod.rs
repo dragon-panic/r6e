@@ -1,8 +1,11 @@
 pub mod service;
+pub mod storage;
+pub mod segment;
+pub mod record;
 
 use crate::error::{Error, Result};
-use crate::storage::record::Record;
-use crate::storage::StorageManager;
+use record::Record;
+use storage::StorageManager;
 use parking_lot::RwLock;
 use std::collections::HashMap;
 use std::path::PathBuf;

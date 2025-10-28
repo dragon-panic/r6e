@@ -1,9 +1,7 @@
-pub mod record;
-pub mod segment;
-
 use crate::error::{Error, Result};
+use crate::log::record::Record;
+use crate::log::segment::Segment;
 use parking_lot::RwLock;
-use segment::Segment;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -97,7 +95,7 @@ impl PartitionStorage {
         Ok(id)
     }
 
-    pub fn read(&self, offset: u64, limit: u32) -> Result<Vec<record::Record>> {
+    pub fn read(&self, offset: u64, limit: u32) -> Result<Vec<Record>> {
         let segments = self.segments.read();
         let mut records = Vec::new();
         let mut count = 0;

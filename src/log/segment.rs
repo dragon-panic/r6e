@@ -1,5 +1,5 @@
 use crate::error::Result;
-use crate::storage::record::Record;
+use crate::log::record::Record;
 use parking_lot::RwLock;
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Seek, SeekFrom, Write};
