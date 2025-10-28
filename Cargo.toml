@@ -9,7 +9,7 @@ path = "src/main.rs"
 
 [[bin]]
 name = "r6ectl"
-path = "src/cli.rs"
+path = "src/cli/mod.rs"
 
 [dependencies]
 tokio = { version = "1.40", features = ["full"] }
