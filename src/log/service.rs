@@ -1,7 +1,6 @@
 use crate::log::LogManager;
 use axum::{
-    extract::{Path, Query, State},
-    http::StatusCode,
+    extract::{Query, State},
     response::Json,
     routing::{get, post},
     Router,

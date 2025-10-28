@@ -6,11 +6,11 @@ server:
   port: 6380
 
 cluster:
-  node-id: node1
+  node_id: node1
   coordinators:
     - 127.0.0.1:6380
 
-# Roles to run: coord, log, or all
+# Roles to run: coord, log, kv, or all
 roles:
   - all
 

@@ -1,10 +1,9 @@
-use crate::error::{Error, Result};
+use crate::error::Result;
 use crate::storage::record::Record;
 use parking_lot::RwLock;
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::PathBuf;
-use std::sync::Arc;
 
 /// A segment file containing log records
 pub struct Segment {

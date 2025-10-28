@@ -1,7 +1,6 @@
 use crate::error::{Error, Result};
 use chrono::{DateTime, Utc};
 use crc32fast::Hasher;
-use std::io::{Read, Write};
 
 /// Record format:
 /// ┌────────────┬──────────┬──────────┬─────────┬──────────┐

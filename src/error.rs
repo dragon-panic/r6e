@@ -17,6 +17,9 @@ pub enum Error {
     #[error("Log error: {0}")]
     Log(String),
 
+    #[error("KV error: {0}")]
+    Kv(String),
+
     #[error("Serialization error: {0}")]
     Serialization(String),
 

@@ -5,7 +5,7 @@ use crate::error::{Error, Result};
 use parking_lot::RwLock;
 use segment::Segment;
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::Arc;
 
 /// Manages storage for a single log partition

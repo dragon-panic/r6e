@@ -1,4 +1,4 @@
-use crate::error::{Error, Result};
+use crate::error::Result;
 use clap::Parser;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;

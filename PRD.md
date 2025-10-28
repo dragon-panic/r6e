@@ -216,58 +216,39 @@ Example: `/log/prod/user-events/0`
 
 ### 4. Key-Value Store
 
-**Purpose:** Queryable key-value storage with compaction
+**Purpose:** Queryable key-value storage with session consistency
 
-**Built on:** Log (KV store is a log + index + compaction)
+**Built on:** Log + LSM-tree (memtable + SSTables)
 
 **Namespace Structure:**
-```
 /kv/{namespace}/{store-name}
-```
 
-**Index Types:**
-- `hash` - O(1) point lookups
-- `range` - O(log n) point lookups, range scans
+**Consistency Modes:**
+- `eventual` - May read stale, any replica
+- `session` (default) - Read-your-writes via tokens
+- `strong` - Linearizable, leader only
 
 **Key Operations:**
-- `Put(namespace, store, key, value)` → `Version`
-- `Get(namespace, store, key)` → `(value, version)`
-- `GetAtVersion(namespace, store, key, min_version)` → `(value, version)` (wait for min_version)
-- `Delete(namespace, store, key)` → `Version` (writes tombstone)
-- `Scan(namespace, store, start, end, limit)` → `[KV]` (range index only)
+- Put(key, value) → {version, token}
+- Get(key, token?) → {value, version}
+- Delete(key) → {version, token}
+- Scan(start, end, limit) → [{key, value}]
 
-**Compaction:**
-- Background process merges log segments
-- Strategies:
-  - `last-write-wins` - Keep only latest value per key
-  - `tombstone` - Remove deleted keys
-  - `ttl` - Remove expired keys
+**Consistency Tokens:**
+All writes return token {shard, term, index}.
+SDK auto-attaches tokens to subsequent reads for RYW.
 
 **File Layout:**
-```
-./data/
-  kv/
-    {namespace}/
-      {store-name}/
-        wal/                       # write-ahead log
-          00001.wal
-        index/
-          level0/                  # LSM-tree levels
-            001234.sst
-            001234.bloom
-            001234.index
-          level1/
-            002345.sst
-            ...
-          manifest.json            # current SSTables
-        snapshots/
-          snapshot-{timestamp}.tar.gz
-```
+./data/kv/{namespace}/{store}/
+  wal/           # log segments
+  memtable/      # in-memory buffer
+  sstable/       # immutable sorted tables
+  manifest.json  # active SSTables
 
-**SSTable Format:**
-- Sorted string table (key → value)
-- Bloom filter for quick negative lookups
-- Index for binary search
+**Metrics:**
+- commit_index: Latest replicated write
+- applied_index: Latest applied to KV
+- lag = commit - applied
 
 ## Configuration
 
