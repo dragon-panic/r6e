@@ -24,6 +24,13 @@ cargo build --release
 ### Use CLI
 
 ```bash
+# Coordination operations
+./target/release/r6ectl coord acquire-lease my-lock --ttl=30
+./target/release/r6ectl coord renew-lease <token>
+./target/release/r6ectl coord release-lease <token>
+./target/release/r6ectl coord put config/db-url "postgres://localhost"
+./target/release/r6ectl coord get config/db-url
+
 # Log operations
 ./target/release/r6ectl log create prod events --partitions=2
 ./target/release/r6ectl log write prod events 0 "hello world"
@@ -37,12 +44,6 @@ cargo build --release
 ./target/release/r6ectl kv scan prod users 0 "user:1" "user:999" --limit=10
 ./target/release/r6ectl kv delete prod users 0 "user:1"
 
-# Coordination operations
-./target/release/r6ectl coord acquire-lease my-lock --ttl=30
-./target/release/r6ectl coord renew-lease <token>
-./target/release/r6ectl coord release-lease <token>
-./target/release/r6ectl coord put config/db-url "postgres://localhost"
-./target/release/r6ectl coord get config/db-url
 ```
 
 ## Features
@@ -76,21 +77,21 @@ cargo build --release
 ```
 ┌─────────────────────────────────────┐
 │           r6e Process               │
-│  ┌──────────────────────────────┐  │
-│  │  HTTP/JSON Router (axum)     │  │
-│  └──────────────────────────────┘  │
-│           │         │               │
-│     ┌─────┘    ┌────┘               │
-│     ▼          ▼                    │
-│  ┌─────┐  ┌──────┐                 │
-│  │Coord│  │ Log  │                 │
-│  └─────┘  └──────┘                 │
-│     │          │                    │
-│     └──────────┘                    │
+│  ┌──────────────────────────────┐   │
+│  │  RPC Router (HTTP)           │   │
+│  └──────────────────────────────┘   │
+│           │         │         │     │
+│     ┌─────┘    ┌────┘    ┌────┘     │
+│     ▼          ▼         ▼          │
+│  ┌─────┐  ┌──────┐  ┌──────┐        │
+│  │Coord│  │ Log  │  │  KV  │        │
+│  └─────┘  └──────┘  └──────┘        │
+│     │          │         │          │
+│     └──────────┴─────────┘          │
 │              ▼                      │
-│        ┌──────────┐                │
-│        │ Storage  │                │
-│        └──────────┘                │
+│        ┌──────────┐                 │
+│        │ Storage  │                 │
+│        └──────────┘                 │
 └─────────────────────────────────────┘
               │
               ▼
@@ -100,6 +101,14 @@ cargo build --release
 ## API Endpoints
 
 All endpoints use JSON for request/response bodies. Binary data is base64-encoded.
+
+### Coordination Service
+- `POST /coord/lease/acquire` - Acquire a lease
+- `POST /coord/lease/renew` - Renew an existing lease
+- `POST /coord/lease/release` - Release a lease
+- `POST /coord/get` - Get a key-value pair
+- `POST /coord/put` - Put a key-value pair
+- `POST /coord/cas` - Compare-and-swap operation
 
 ### Log Service
 - `POST /log/create` - Create a new log
@@ -114,16 +123,6 @@ All endpoints use JSON for request/response bodies. Binary data is base64-encode
 - `POST /kv/get` - Get a value by key
 - `POST /kv/delete` - Delete a key
 - `POST /kv/scan` - Scan a range of keys
-
-**Note:** HTTP endpoints not yet implemented. Use CLI or Rust API.
-
-### Coordination Service
-- `POST /coord/lease/acquire` - Acquire a lease
-- `POST /coord/lease/renew` - Renew an existing lease
-- `POST /coord/lease/release` - Release a lease
-- `POST /coord/get` - Get a key-value pair
-- `POST /coord/put` - Put a key-value pair
-- `POST /coord/cas` - Compare-and-swap operation
 
 ## Storage Layout
 
